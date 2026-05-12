@@ -1,7 +1,8 @@
 const CakeRenderer = (() => {
   const SIZE_PX   = { 6: 160, 8: 200, 10: 240, 12: 280 };
   const SIDE_H    = 30;
-  const LAYER_STEP = 16; // px narrower per layer going upward (Tower of Hanoi taper)
+  const LAYER_STEP = 28; // px narrower per layer going upward (Tower of Hanoi taper)
+  const LAYER_MIN  = 64; // px minimum layer width
 
   const FLAVOR = {
     vanilla:    { top: '#f5e6c8', side: '#d4bb82' },
@@ -179,7 +180,7 @@ const CakeRenderer = (() => {
     // Each layer gets an explicit z-index so upper layers paint above lower ones.
     // i=1 (bottom) is full width; each step up subtracts LAYER_STEP px.
     for (let i = state.layers; i >= 1; i--) {
-      const layerW = w - (i - 1) * LAYER_STEP;
+      const layerW = Math.max(w - (i - 1) * LAYER_STEP, LAYER_MIN);
       const layer = buildLayer(state.shape, layerW, colors, i === state.layers, state);
       layer.style.zIndex = i;
       stack.appendChild(layer);
