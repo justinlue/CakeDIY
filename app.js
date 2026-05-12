@@ -29,7 +29,7 @@ const state = {
 
 // ===== PRICING =====
 function calculateTotal(s) {
-  let t = PRICES.base[s.size];
+  let t = PRICES.base[s.size] ?? PRICES.base[6];
   t += (s.layers - 1) * PRICES.layerExtra;
   t += PRICES.shape[s.shape]   || 0;
   t += PRICES.flavor[s.flavor] || 0;
@@ -119,8 +119,7 @@ document.addEventListener('click', e => {
   if (dec && dec in state.decorations && state.decorations[dec] > 0) {
     state.decorations[dec]--;
     onChange();
-  }
-  if (inc && inc in state.decorations) {
+  } else if (inc && inc in state.decorations) {
     state.decorations[inc]++;
     onChange();
   }
@@ -171,6 +170,7 @@ document.getElementById('reset-btn').addEventListener('click', () => {
     b.classList.toggle('active', b.dataset.value === 'vanilla'));
 
   document.querySelector('input[name="msg"][value=""]').checked = true;
+  document.getElementById('custom-text-input').value = '';
   document.getElementById('custom-text-input').classList.add('hidden');
   document.getElementById('font-size-slider').value = 16;
 
