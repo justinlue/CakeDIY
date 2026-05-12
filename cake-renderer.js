@@ -1,6 +1,7 @@
 const CakeRenderer = (() => {
-  const SIZE_PX  = { 6: 160, 8: 200, 10: 240, 12: 280 };
-  const SIDE_H   = 30;
+  const SIZE_PX   = { 6: 160, 8: 200, 10: 240, 12: 280 };
+  const SIDE_H    = 30;
+  const LAYER_STEP = 16; // px narrower per layer going upward (Tower of Hanoi taper)
 
   const FLAVOR = {
     vanilla:    { top: '#f5e6c8', side: '#d4bb82' },
@@ -176,8 +177,10 @@ const CakeRenderer = (() => {
 
     // Append top layer first so it is at the visual top of the flex column.
     // Each layer gets an explicit z-index so upper layers paint above lower ones.
+    // i=1 (bottom) is full width; each step up subtracts LAYER_STEP px.
     for (let i = state.layers; i >= 1; i--) {
-      const layer = buildLayer(state.shape, w, colors, i === state.layers, state);
+      const layerW = w - (i - 1) * LAYER_STEP;
+      const layer = buildLayer(state.shape, layerW, colors, i === state.layers, state);
       layer.style.zIndex = i;
       stack.appendChild(layer);
     }
