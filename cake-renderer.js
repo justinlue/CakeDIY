@@ -37,15 +37,6 @@ const CakeRenderer = (() => {
     body.setAttribute('d', 'M11 7C5 7 2 12 2 17C2 23 6 27 11 27C16 27 20 23 20 17C20 12 17 7 11 7Z');
     body.setAttribute('fill', '#e8324a');
 
-    [{ x:7,y:15 },{ x:11,y:13 },{ x:15,y:15 },{ x:8,y:20 },{ x:14,y:20 }].forEach(({ x, y }) => {
-      const dot = document.createElementNS(ns, 'circle');
-      dot.setAttribute('cx', x);
-      dot.setAttribute('cy', y);
-      dot.setAttribute('r', '1');
-      dot.setAttribute('fill', 'rgba(255,255,255,0.7)');
-      svg.appendChild(dot);
-    });
-
     const leaves = document.createElementNS(ns, 'path');
     leaves.setAttribute('d', 'M11 7C9 4 5 5 7 8M11 7C13 4 17 5 15 8M11 7L11 3');
     leaves.setAttribute('stroke', '#2a8c2a');
@@ -54,6 +45,14 @@ const CakeRenderer = (() => {
     leaves.setAttribute('stroke-linecap', 'round');
 
     svg.appendChild(body);
+    [{ x:7,y:15 },{ x:11,y:13 },{ x:15,y:15 },{ x:8,y:20 },{ x:14,y:20 }].forEach(({ x, y }) => {
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+      dot.setAttribute('r', '1');
+      dot.setAttribute('fill', 'rgba(255,255,255,0.7)');
+      svg.appendChild(dot);
+    });
     svg.appendChild(leaves);
 
     svg.style.left = (8 + (i * 30) % Math.max(w - 36, 10)) + 'px';
@@ -100,14 +99,19 @@ const CakeRenderer = (() => {
       return div;
     }
 
-    // star — inline SVG polygon (flattened elliptical star)
+    // star: wrap SVG in a positioned div so HTML decorations can be appended to it
+    const wrapper = document.createElement('div');
+    wrapper.className = 'layer-top star';
+    wrapper.style.width    = w + 'px';
+    wrapper.style.height   = h + 'px';
+    wrapper.style.position = 'relative';
+
     const ns  = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class',   'layer-top star');
     svg.setAttribute('width',   w);
     svg.setAttribute('height',  h);
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    svg.style.display = 'block';
+    svg.style.cssText = 'display:block;position:absolute;top:0;left:0;';
 
     const poly = document.createElementNS(ns, 'polygon');
     poly.setAttribute('points', starPoints(w / 2, h / 2, w * 0.47, h * 0.46, w * 0.20, h * 0.19));
@@ -115,7 +119,8 @@ const CakeRenderer = (() => {
     poly.setAttribute('stroke',       colors.side);
     poly.setAttribute('stroke-width', '1.5');
     svg.appendChild(poly);
-    return svg;
+    wrapper.appendChild(svg);
+    return wrapper;
   }
 
   // ---- Side face ----
@@ -162,8 +167,8 @@ const CakeRenderer = (() => {
     const container = document.getElementById('cake-preview');
     container.innerHTML = '';
 
-    const w      = SIZE_PX[state.size];
-    const colors = FLAVOR[state.flavor];
+    const w      = SIZE_PX[state.size]   ?? SIZE_PX[8];
+    const colors = FLAVOR[state.flavor]  ?? FLAVOR.vanilla;
 
     const stack = document.createElement('div');
     stack.className   = 'cake-stack';
