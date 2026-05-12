@@ -287,7 +287,18 @@ body {
   background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, transparent 55%);
   pointer-events: none;
 }
-.layer-top.star { overflow: visible; }
+.layer-top.star {
+  overflow: visible;
+  position: relative;
+}
+.layer-top.star::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 38% 30%, rgba(255,255,255,0.28) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
 
 /* Side face */
 .layer-side { z-index: 1; }

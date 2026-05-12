@@ -38,3 +38,5 @@ Four files, no framework, no dependencies.
 **Pseudo-3D cake layers** in the renderer: each layer is a `.cake-layer` flex column containing a `.layer-top` div/SVG (top surface) and a `.layer-side` div (depth). Layers are appended top-to-bottom in the flex column with descending `z-index` so upper layers paint over lower ones. The star shape wraps its SVG in a positioned `div` so that HTML decoration children (chips, strawberries) can use CSS absolute positioning — appending HTML to an SVG element does not work.
 
 **Chip placement** uses a deterministic `rng(seed)` (sin-based hash) so decoration positions are stable across re-renders for the same count.
+
+**Layout** is desktop-only (340px fixed left column). No responsive breakpoints. Viewports below ~440px will overflow.

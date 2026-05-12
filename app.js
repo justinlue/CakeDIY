@@ -10,6 +10,8 @@ const PRICES = {
   customText:   2.00,
 };
 
+const MAX_DECO = { chips: 20, strawberries: 8, candles: 10 };
+
 const PRESET_TEXTS = new Set([
   'Happy Birthday',
   'I Love You',
@@ -119,7 +121,7 @@ document.addEventListener('click', e => {
   if (dec && dec in state.decorations && state.decorations[dec] > 0) {
     state.decorations[dec]--;
     onChange();
-  } else if (inc && inc in state.decorations) {
+  } else if (inc && inc in state.decorations && state.decorations[inc] < (MAX_DECO[inc] ?? Infinity)) {
     state.decorations[inc]++;
     onChange();
   }
