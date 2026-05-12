@@ -2,11 +2,155 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cake DIY</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <p id="status">Loading…</p>
+
+  <header class="page-header">
+    <h1>Cake DIY</h1>
+    <p>Build your perfect cake</p>
+  </header>
+
+  <main class="app-layout">
+
+    <!-- ===== LEFT PANEL ===== -->
+    <div class="left-panel">
+
+      <!-- Basic -->
+      <section class="panel-section">
+        <h2>Basic</h2>
+
+        <div class="control-group">
+          <label class="control-label">Size (inches)</label>
+          <div class="btn-group" id="size-buttons">
+            <button class="btn-option active" data-value="6">6"</button>
+            <button class="btn-option" data-value="8">8"</button>
+            <button class="btn-option" data-value="10">10"</button>
+            <button class="btn-option" data-value="12">12"</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">Layers</label>
+          <div class="qty-counter">
+            <button class="qty-btn" id="layers-dec">&#8722;</button>
+            <span class="qty-value" id="layers-display">1</span>
+            <button class="qty-btn" id="layers-inc">+</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">Shape</label>
+          <div class="btn-group" id="shape-buttons">
+            <button class="btn-option active" data-value="round" title="Round">&#9711;</button>
+            <button class="btn-option" data-value="square" title="Square">&#9633;</button>
+            <button class="btn-option" data-value="star" title="Star">&#9733;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flavor -->
+      <section class="panel-section">
+        <h2>Flavor</h2>
+        <div class="btn-group flavor-group" id="flavor-buttons">
+          <button class="btn-option" data-value="chocolate">Chocolate</button>
+          <button class="btn-option" data-value="strawberry">Strawberry</button>
+          <button class="btn-option active" data-value="vanilla">Vanilla</button>
+          <button class="btn-option" data-value="coffee">Coffee</button>
+        </div>
+      </section>
+
+      <!-- Decoration -->
+      <section class="panel-section">
+        <h2>Decoration</h2>
+
+        <div class="decoration-row">
+          <span class="deco-label">Chocolate Chips</span>
+          <div class="qty-counter">
+            <button class="qty-btn" data-dec="chips">&#8722;</button>
+            <span class="qty-value" id="chips-display">0</span>
+            <button class="qty-btn" data-inc="chips">+</button>
+          </div>
+          <span class="deco-price">$0.50 ea.</span>
+        </div>
+
+        <div class="decoration-row">
+          <span class="deco-label">Strawberries</span>
+          <div class="qty-counter">
+            <button class="qty-btn" data-dec="strawberries">&#8722;</button>
+            <span class="qty-value" id="strawberries-display">0</span>
+            <button class="qty-btn" data-inc="strawberries">+</button>
+          </div>
+          <span class="deco-price">$1.00 ea.</span>
+        </div>
+
+        <div class="decoration-row">
+          <span class="deco-label">Candles</span>
+          <div class="qty-counter">
+            <button class="qty-btn" data-dec="candles">&#8722;</button>
+            <span class="qty-value" id="candles-display">0</span>
+            <button class="qty-btn" data-inc="candles">+</button>
+          </div>
+          <span class="deco-price">$0.75 ea.</span>
+        </div>
+      </section>
+
+      <!-- Text -->
+      <section class="panel-section">
+        <h2>Text</h2>
+
+        <div class="text-options">
+          <label class="text-option">
+            <input type="radio" name="msg" value="" checked> None
+          </label>
+          <label class="text-option">
+            <input type="radio" name="msg" value="Happy Birthday"> Happy Birthday
+          </label>
+          <label class="text-option">
+            <input type="radio" name="msg" value="I Love You"> I Love You
+          </label>
+          <label class="text-option">
+            <input type="radio" name="msg" value="Congratulations on Your Promotion">
+            Congratulations on Your Promotion
+          </label>
+          <label class="text-option">
+            <input type="radio" name="msg" value="__custom__"> Custom
+          </label>
+        </div>
+
+        <input
+          type="text"
+          id="custom-text-input"
+          class="custom-text hidden"
+          placeholder="Type your message…"
+          maxlength="60"
+        >
+
+        <div class="control-group">
+          <label class="control-label">
+            Font Size: <span id="font-size-display">16</span>px
+          </label>
+          <input type="range" id="font-size-slider" min="12" max="24" value="16" class="range-slider">
+        </div>
+      </section>
+
+    </div><!-- /left-panel -->
+
+    <!-- ===== RIGHT PANEL ===== -->
+    <div class="right-panel">
+      <div id="cake-preview"></div>
+      <div id="text-banner" class="text-banner hidden"></div>
+    </div>
+
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="total-price">Total: <span id="total-price">$18.00</span></div>
+    <button id="reset-btn" class="reset-btn">Reset</button>
+  </footer>
+
   <script src="cake-renderer.js"></script>
   <script src="app.js"></script>
 </body>
