@@ -80,6 +80,7 @@ function syncPrice() {
 
 function onChange() {
   CakeRenderer.render(state);
+  CroissantRenderer.render(state);
   syncCounters();
   syncTextBanner();
   syncPrice();
@@ -165,6 +166,34 @@ document.getElementById('font-size-slider').addEventListener('input', e => {
   onChange();
 });
 
+// Snack toggle
+document.getElementById('snack-toggle').addEventListener('click', () => {
+  state.snack.enabled = !state.snack.enabled;
+  document.getElementById('snack-toggle').classList.toggle('active', state.snack.enabled);
+  document.getElementById('snack-controls').classList.toggle('snack-controls-disabled', !state.snack.enabled);
+  onChange();
+});
+
+// Snack wing flavor
+document.getElementById('snack-wing-buttons').addEventListener('click', e => {
+  const btn = e.target.closest('.btn-option');
+  if (!btn) return;
+  state.snack.wing = btn.dataset.value;
+  document.querySelectorAll('#snack-wing-buttons .btn-option').forEach(b =>
+    b.classList.toggle('active', b === btn));
+  onChange();
+});
+
+// Snack filling
+document.getElementById('snack-filling-buttons').addEventListener('click', e => {
+  const btn = e.target.closest('.btn-option');
+  if (!btn) return;
+  state.snack.filling = btn.dataset.value;
+  document.querySelectorAll('#snack-filling-buttons .btn-option').forEach(b =>
+    b.classList.toggle('active', b === btn));
+  onChange();
+});
+
 // Reset
 document.getElementById('reset-btn').addEventListener('click', () => {
   state.size    = 6;
@@ -174,6 +203,7 @@ document.getElementById('reset-btn').addEventListener('click', () => {
   state.decorations = { chips: 0, strawberries: 0, candles: 0 };
   state.text    = '';
   state.fontSize = 16;
+  state.snack   = { enabled: false, wing: 'chocolate', filling: 'plain' };
 
   document.querySelectorAll('#size-buttons   .btn-option').forEach(b =>
     b.classList.toggle('active', b.dataset.value === '6'));
@@ -186,6 +216,13 @@ document.getElementById('reset-btn').addEventListener('click', () => {
   document.getElementById('custom-text-input').value = '';
   document.getElementById('custom-text-input').classList.add('hidden');
   document.getElementById('font-size-slider').value = 16;
+
+  document.getElementById('snack-toggle').classList.remove('active');
+  document.getElementById('snack-controls').classList.add('snack-controls-disabled');
+  document.querySelectorAll('#snack-wing-buttons .btn-option').forEach(b =>
+    b.classList.toggle('active', b.dataset.value === 'chocolate'));
+  document.querySelectorAll('#snack-filling-buttons .btn-option').forEach(b =>
+    b.classList.toggle('active', b.dataset.value === 'plain'));
 
   onChange();
 });
