@@ -98,6 +98,15 @@ align-items: flex-end;
 justify-content: center;
 ```
 
+`#snack-preview` CSS (when visible):
+
+```css
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+```
+
 `#snack-preview` is `display: none` by default. `CroissantRenderer.render(state)` sets it to `display: flex` when `state.snack.enabled` is true and hides it when false. The text banner remains below `.preview-area`, full-width, unchanged.
 
 ---
