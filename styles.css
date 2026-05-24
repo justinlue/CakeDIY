@@ -288,8 +288,21 @@ body {
   pointer-events: none;
 }
 .layer-top.star {
-  overflow: visible;
+  overflow: hidden;
   position: relative;
+  /* 5-point star matching outer rx=47%, ry=46%, inner rx=20%, ry=19% */
+  clip-path: polygon(
+    50%     4%,
+    61.76%  34.63%,
+    94.70%  35.79%,
+    69.02%  55.87%,
+    77.63%  87.21%,
+    50%     69%,
+    22.37%  87.21%,
+    30.98%  55.87%,
+    5.30%   35.79%,
+    38.24%  34.63%
+  );
 }
 .layer-top.star::after {
   content: '';
@@ -363,4 +376,45 @@ body {
   50%       { transform: scale(0.93, 1.08) rotate(-2deg); opacity: 0.88; }
   70%       { transform: scale(1.05, 0.95) rotate(1deg);  opacity: 0.95; }
   85%       { transform: scale(0.96, 1.04) rotate(-1deg); opacity: 0.90; }
+}
+
+/* ===== SNACK ===== */
+.preview-area {
+  display: flex;
+  gap: 40px;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#snack-preview {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.snack-toggle {
+  width: 100%;
+  text-align: center;
+}
+
+#snack-controls {
+  margin-top: 12px;
+}
+
+.snack-controls-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.snack-filling-hint {
+  font-size: 0.72rem;
+  color: #aaa;
+  margin-top: 6px;
+}
+
+.snack-filling-label {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #6b4226;
 }
