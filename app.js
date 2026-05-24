@@ -8,6 +8,8 @@ const PRICES = {
   strawberries: 1.00,
   candles:      0.75,
   customText:   2.00,
+  snackBase:    3.50,
+  snackFilling: { plain: 0, almond: 1.00, jam: 1.00 },
 };
 
 const MAX_DECO = { chips: 20, strawberries: 8, candles: 10 };
@@ -27,6 +29,11 @@ const state = {
   decorations: { chips: 0, strawberries: 0, candles: 0 },
   text:    '',
   fontSize: 16,
+  snack: {
+    enabled: false,
+    wing:    'chocolate',
+    filling: 'plain',
+  },
 };
 
 // ===== PRICING =====
@@ -39,6 +46,10 @@ function calculateTotal(s) {
   t += s.decorations.strawberries * PRICES.strawberries;
   t += s.decorations.candles      * PRICES.candles;
   if (s.text && !PRESET_TEXTS.has(s.text)) t += PRICES.customText;
+  if (s.snack.enabled) {
+    t += PRICES.snackBase;
+    t += PRICES.snackFilling[s.snack.filling] || 0;
+  }
   return t;
 }
 
