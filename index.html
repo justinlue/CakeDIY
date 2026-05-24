@@ -136,11 +136,44 @@
         </div>
       </section>
 
+      <!-- Snack -->
+      <section class="panel-section">
+        <h2>Snack</h2>
+
+        <div class="control-group">
+          <button class="btn-option snack-toggle" id="snack-toggle">Add Croissant</button>
+        </div>
+
+        <div id="snack-controls" class="snack-controls-disabled">
+          <div class="control-group">
+            <label class="control-label">Wing Flavor</label>
+            <div class="btn-group" id="snack-wing-buttons">
+              <button class="btn-option active" data-value="chocolate">Chocolate</button>
+              <button class="btn-option" data-value="strawberry">Strawberry</button>
+              <button class="btn-option" data-value="matcha">Matcha</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Filling</label>
+            <div class="btn-group" id="snack-filling-buttons">
+              <button class="btn-option active" data-value="plain">Plain</button>
+              <button class="btn-option" data-value="almond">Almond Cream</button>
+              <button class="btn-option" data-value="jam">Jam</button>
+            </div>
+            <p class="snack-filling-hint">+$1.00 for Almond Cream or Jam</p>
+          </div>
+        </div>
+      </section>
+
     </div><!-- /left-panel -->
 
     <!-- ===== RIGHT PANEL ===== -->
     <div class="right-panel">
-      <div id="cake-preview"></div>
+      <div class="preview-area">
+        <div id="cake-preview"></div>
+        <div id="snack-preview"></div>
+      </div>
       <div id="text-banner" class="text-banner hidden"></div>
     </div>
 
