@@ -5,10 +5,10 @@ const CakeRenderer = (() => {
   const LAYER_MIN  = 64; // px minimum layer width
 
   const FLAVOR = {
-    vanilla:    { top: '#f5e6c8', side: '#d4bb82' },
-    chocolate:  { top: '#6b3a1f', side: '#3e200a' },
-    strawberry: { top: '#f7a8b8', side: '#d9607a' },
-    coffee:     { top: '#c8a060', side: '#8a6030' },
+    vanilla:    { image: 'assets/layer-vanilla.svg',    side: '#c8a55a' },
+    chocolate:  { image: 'assets/layer-chocolate.svg',  side: '#2c1408' },
+    strawberry: { image: 'assets/layer-strawberry.svg', side: '#c85878' },
+    coffee:     { image: 'assets/layer-coffee.svg',     side: '#6a4a20' },
   };
 
   // Deterministic pseudo-random [0,1) from an integer seed
@@ -74,55 +74,17 @@ const CakeRenderer = (() => {
     return candle;
   }
 
-  // ---- Star polygon helper ----
-
-  function starPoints(cx, cy, rx, ry, irx, iry, n = 5) {
-    const pts = [];
-    for (let i = 0; i < n * 2; i++) {
-      const angle = (i * Math.PI / n) - Math.PI / 2;
-      const ex = (i % 2 === 0) ? rx  : irx;
-      const ey = (i % 2 === 0) ? ry  : iry;
-      pts.push(`${(cx + ex * Math.cos(angle)).toFixed(2)},${(cy + ey * Math.sin(angle)).toFixed(2)}`);
-    }
-    return pts.join(' ');
-  }
-
   // ---- Top face per shape ----
 
   function makeTopFace(shape, w, colors) {
     const h = Math.round(w * 0.36);
-
-    if (shape === 'round' || shape === 'square') {
-      const div = document.createElement('div');
-      div.className = `layer-top ${shape}`;
-      div.style.width           = w + 'px';
-      div.style.height          = h + 'px';
-      div.style.backgroundColor = colors.top;
-      return div;
-    }
-
-    // star: wrap SVG in a positioned div so HTML decorations can be appended to it
-    const wrapper = document.createElement('div');
-    wrapper.className = 'layer-top star';
-    wrapper.style.width    = w + 'px';
-    wrapper.style.height   = h + 'px';
-    wrapper.style.position = 'relative';
-
-    const ns  = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('width',   w);
-    svg.setAttribute('height',  h);
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    svg.style.cssText = 'display:block;position:absolute;top:0;left:0;';
-
-    const poly = document.createElementNS(ns, 'polygon');
-    poly.setAttribute('points', starPoints(w / 2, h / 2, w * 0.47, h * 0.46, w * 0.20, h * 0.19));
-    poly.setAttribute('fill',         colors.top);
-    poly.setAttribute('stroke',       colors.side);
-    poly.setAttribute('stroke-width', '1.5');
-    svg.appendChild(poly);
-    wrapper.appendChild(svg);
-    return wrapper;
+    const div = document.createElement('div');
+    div.className = `layer-top ${shape}`;
+    div.style.width           = w + 'px';
+    div.style.height          = h + 'px';
+    div.style.backgroundImage = `url(${colors.image})`;
+    div.style.backgroundSize  = 'cover';
+    return div;
   }
 
   // ---- Side face ----

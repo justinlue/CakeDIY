@@ -16,14 +16,15 @@ There are no tests, no linter config, and no package.json.
 
 ## Architecture
 
-Four files, no framework, no dependencies.
+Five entries, no framework, no dependencies.
 
-| File | Role |
+| File / Folder | Role |
 |---|---|
 | `index.html` | All markup. Every DOM ID and `data-*` attribute is the contract between HTML and JS. |
 | `styles.css` | All styles — layout, controls, pseudo-3D cake layers, decoration elements, candle flame animation. |
 | `cake-renderer.js` | Pure renderer IIFE. Exposes only `CakeRenderer.render(state)`. Reads state, writes DOM. Knows nothing about pricing or events. |
 | `app.js` | Owns `state`, `PRICES`, all event listeners, `calculateTotal`, and DOM sync. Calls `CakeRenderer.render(state)` on every change via `onChange()`. |
+| `assets/` | Flavor top-face images: `layer-<flavor>.svg` (one per flavor). Drop in any image format with the same name to replace the placeholder. |
 
 **Data flow:** every user interaction mutates `state` → calls `onChange()` → `CakeRenderer.render(state)` rebuilds `#cake-preview` from scratch → `syncCounters/syncTextBanner/syncPrice` update display elements.
 
@@ -35,7 +36,9 @@ Four files, no framework, no dependencies.
 
 **Decoration buttons** use `data-dec="<key>"` / `data-inc="<key>"` attributes, handled by a single delegated listener on `document`. The key must match a property of `state.decorations`.
 
-**Pseudo-3D cake layers** in the renderer: each layer is a `.cake-layer` flex column containing a `.layer-top` div/SVG (top surface) and a `.layer-side` div (depth). Layers are appended top-to-bottom in the flex column with descending `z-index` so upper layers paint over lower ones. The star shape wraps its SVG in a positioned `div` so that HTML decoration children (chips, strawberries) can use CSS absolute positioning — appending HTML to an SVG element does not work.
+**Pseudo-3D cake layers** in the renderer: each layer is a `.cake-layer` flex column containing a `.layer-top` div (top surface, background-image from `assets/`) and a `.layer-side` div (depth, solid CSS color). Layers are appended top-to-bottom in the flex column with descending `z-index` so upper layers paint over lower ones. The star shape is achieved entirely via the CSS `clip-path: polygon(…)` rule on `.layer-top.star` — no SVG is generated in JS.
+
+**Flavor images** live in `assets/layer-<flavor>.svg`. The `FLAVOR` map in `cake-renderer.js` points each flavor to its image path; the `side` color matches the outer edge of the SVG gradient. To add a new flavor: add an entry to `FLAVOR`, add a matching button in `index.html`, and drop the image file in `assets/`.
 
 **Chip placement** uses a deterministic `rng(seed)` (sin-based hash) so decoration positions are stable across re-renders for the same count.
 

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="40%" r="62%">
+      <stop offset="0%"   stop-color="#fde8ee"/>
+      <stop offset="35%"  stop-color="#f9c0cf"/>
+      <stop offset="70%"  stop-color="#f096ae"/>
+      <stop offset="100%" stop-color="#c85878"/>
+    </radialGradient>
+    <radialGradient id="hi" cx="38%" cy="32%" r="35%">
+      <stop offset="0%"   stop-color="rgba(255,255,255,0.55)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bg)"/>
+  <!-- frosting swirl -->
+  <path d="M100,100 C100,72 122,58 138,74 C154,90 148,118 128,130
+           C108,142 80,134 68,114 C56,94 68,68 88,64 C108,60 116,76 100,100"
+        fill="none" stroke="rgba(200,120,145,0.35)" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="200" height="200" fill="url(#hi)"/>
+</svg>
